@@ -1,7 +1,9 @@
-import { Input } from 'antd';
+import Input from 'antd/es/input'
 
-export const AntdInput = ({ placeholder, type }: any) => {
+export const AntdInput = ({ placeholder, type, onChange }: any) => {
     return (
-        <Input placeholder={placeholder} type={type} />
+        <Input placeholder={placeholder} type={type}
+        onChange={onChange}
+        />
     )
 };

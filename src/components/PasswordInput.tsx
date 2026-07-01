@@ -1,7 +1,7 @@
-import { Input } from 'antd';
+import Input  from 'antd/es/input'
 
-export const PasswordInput = ({ placeholder }: any) => {
+export const PasswordInput = ({ placeholder, onChange }: any) => {
     return (
-        <Input.Password placeholder={placeholder} />
+        <Input.Password placeholder={placeholder} onChange={onChange} />
     );
 };
