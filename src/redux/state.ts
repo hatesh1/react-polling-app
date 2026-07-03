@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    user: null
+    user: null,
+    isLogin: null
 }
 
 export const stateSlice = createSlice({
@@ -10,10 +11,15 @@ export const stateSlice = createSlice({
     reducers: {
         login: (state: any, action) => {
             state.user = action.payload
+            state.isLogin = true
+        },
+        logout: (state: any) => {
+            state.user = null
+            state.isLogin = false
         },
     }
 })
 
-export const { login } = stateSlice.actions
+export const { login, logout } = stateSlice.actions
 
 export default stateSlice.reducer

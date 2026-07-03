@@ -12,3 +12,18 @@
         gap: 1em;
     }
 }
+
+.pollingForm {
+    // background-color: blue;
+    padding: 1em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    border: 1px solid #dadada;
+    border-radius: 1em;
+    margin: 1em;
+
+    .questionInput {
+        grid-column: span 2;
+    }
+}
