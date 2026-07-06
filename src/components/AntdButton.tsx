@@ -1,17 +1,17 @@
 import Button from 'antd/es/button';
-import { LoginOutlined } from '@ant-design/icons';
 
-export const AntdButton = ({ 
-  text, 
-  onClick, 
-  type = "primary", 
-  icon = <LoginOutlined />, 
+export const AntdButton = ({
+  text,
+  onClick,
+  type = "primary",
+  icon,
   size = "large",
   loading = false,
   danger = false,
-  block = true
+  block = true,
+  color,
 }: any) => (
-  <Button 
+  <Button
     type={type}
     onClick={onClick}
     icon={icon}
@@ -19,7 +19,7 @@ export const AntdButton = ({
     loading={loading}
     danger={danger}
     block={block}
-    style={{ 
+    style={{
       height: "45px",
       fontSize: "16px",
       fontWeight: "600",
@@ -29,6 +29,8 @@ export const AntdButton = ({
       justifyContent: "center",
       gap: "8px"
     }}
+    color={color}
+    variant="solid"
   >
     {text}
   </Button>

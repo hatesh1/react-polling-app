@@ -4,9 +4,11 @@ import "./style.scss"
 
 const Votes = () => {
   return (
-    <div>
-      <Header />
-      <AddPollform />
+    <div className="votes-page">
+      <div className="votes-container">
+        <Header />
+        <AddPollform />
+      </div>
     </div>
   )
 }

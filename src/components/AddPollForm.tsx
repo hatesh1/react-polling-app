@@ -6,6 +6,7 @@ import { message } from "antd"
 import { collection, addDoc, getDocs } from "firebase/firestore";
 import { db } from "../configuaration/firebase"
 import { useSelector } from "react-redux"
+import SinglePoll from "./SinglePoll"
 
 const AddPollform = () => {
      const currentUser = useSelector((state: any) => state.user)
@@ -47,6 +48,7 @@ const AddPollform = () => {
                 option3: option3,
                 option4: option4,
                 userEmail: currentUser.email,
+                createdAt: new Date().getTime()
             });
             message.success("Poll Created Sucessfully!")
             setQuestion("")
@@ -54,6 +56,7 @@ const AddPollform = () => {
             setOption2("")
             setOption3("")
             setOption4("")
+            getPolls()
 
         } catch (error) {
             console.error(error)
@@ -84,32 +87,33 @@ const AddPollform = () => {
     console.log("Polls==========> ", polls)
 
     return (
+        <div>
         <form className="pollingForm">
             <h2>Create Poll</h2>
 
             <AntdInput
-                placeholder="Enter your poll question... "
+                placeholder="Enter Your Poll Question"
                 type="text" className="questionInput" value={question}
                 onChange={(e: any) => setQuestion(e.target.value)}
             />
 
             <AntdInput
-                placeholder="Enter option 1..."
+                placeholder="Enter Option 1"
                 type="text" value={option1}
                 onChange={(e: any) => setOption1(e.target.value)}
             />
             <AntdInput
-                placeholder="Enter option 2..."
+                placeholder="Enter Option 2"
                 type="text" value={option2}
                 onChange={(e: any) => setOption2(e.target.value)}
             />
             <AntdInput
-                placeholder="Enter option 3..."
+                placeholder="Enter Option 3"
                 type="text" value={option3}
                 onChange={(e: any) => setOption3(e.target.value)}
             />
             <AntdInput
-                placeholder="Enter option 4..."
+                placeholder="Enter Option 4"
                 type="text" value={option4}
                 onChange={(e: any) => setOption4(e.target.value)}
             />
@@ -120,6 +124,18 @@ const AddPollform = () => {
                 onClick={handleSubmit}
             />
         </form>
+
+         {polls.map((singleData: any, index: number) => {
+                return (
+                    <SinglePoll
+                        key={index}
+                        data={singleData}
+                        getPolls={getPolls}
+                    />
+                )
+            })}
+
+        </div>
     )
 }
 

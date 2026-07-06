@@ -4,6 +4,7 @@ import "./style.scss"
 import { getAuth, signOut } from "firebase/auth";
 import { message } from "antd";
 import { useNavigate } from "react-router-dom";
+import { LogoutOutlined } from '@ant-design/icons'
 
 const Header = () => {
 
@@ -29,7 +30,7 @@ const Header = () => {
             <h3>Polling App</h3>
             <div>
                 <b>{currentUser.email}</b>
-                <AntdButton text="Logout" onClick={logout} />
+                <AntdButton icon={<LogoutOutlined />} text="Logout" onClick={logout} />
             </div>
         </div>
     )

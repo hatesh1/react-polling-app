@@ -1,4 +1,3 @@
-// components/GoogleIcon.tsx
 const GoogleIcon = () => (
   <svg 
     width="20" 

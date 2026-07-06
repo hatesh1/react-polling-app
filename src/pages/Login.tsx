@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom"
 import { AntdButton } from "../components/AntdButton"
-import { LoginOutlined } from '@ant-design/icons'
+import { LoginOutlined, MailOutlined } from '@ant-design/icons'
 import { AntdInput } from "../components/AntdInput"
 import { PasswordInput } from "../components/PasswordInput"
 import "./style.scss"
@@ -80,19 +80,42 @@ const Login = () => {
 
   return (
     <form onSubmit={handleLogin} className="login-form">
-      <h2>Login</h2>
-      <AntdInput placeholder="Email" type="email"
+      <h2>Welcome Back</h2>
+      
+      <AntdInput 
+        placeholder="Email" 
+        type="email"
+        prefix={<MailOutlined style={{ color: 'rgba(255,255,255,0.4)' }} />}
         onChange={(e: any) => setEmail(e.target.value)}
       />
-      <PasswordInput placeholder="Password"
+      
+      <PasswordInput 
+        placeholder="Password"
         onChange={(e: any) => setPassword(e.target.value)}
       />
+      
       <p>
         Don't have an account?
-        <Link to="/signup" className="link-signup">Signup</Link>
+        <Link to="/signup" className="link-signup">Sign Up</Link>
       </p>
-      <AntdButton text="Login" icon={<LoginOutlined />} onClick={handleLogin} type="primary" />
-      <AntdButton text="Continue With Google" icon={<GoogleIcon />} onClick={googleLogin} type="default" />
+      
+      <AntdButton 
+        text="Login" 
+        icon={<LoginOutlined />} 
+        onClick={handleLogin} 
+        type="primary" 
+      />
+      
+      <div className="divider">
+        <span>or continue with</span>
+      </div>
+      
+      <AntdButton 
+        text="Continue With Google" 
+        icon={<GoogleIcon />} 
+        onClick={googleLogin} 
+        type="default" 
+      />
     </form>
   )
 }

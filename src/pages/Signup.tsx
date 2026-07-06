@@ -10,18 +10,20 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  updateProfile  
 } from "firebase/auth";
 import { login } from "../redux/state"
 import { useDispatch } from "react-redux"
 import GoogleIcon from "../components/GoogleIcon"
-import { MailOutlined, LockOutlined } from '@ant-design/icons';
+import { MailOutlined, LockOutlined, UserOutlined } from '@ant-design/icons';
 
 const Signup = () => {
 
   const navigate = useNavigate()
   const dispatch = useDispatch()
 
+  const [fullName, setFullName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPass, setConfirmPass] = useState("")
@@ -29,6 +31,11 @@ const Signup = () => {
 
   const handleSignup = (e: any) => {
     e.preventDefault()
+
+    if (!fullName) {
+      message.error("Full Name is Required!")
+      return
+    }
 
     if (!email) {
       message.error("Email is Required!")
@@ -49,11 +56,17 @@ const Signup = () => {
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential: any) => {
         const user = userCredential.user;
-        console.log(user)
+
+         updateProfile(user, {
+          displayName: fullName
+        }).then(() => {
+          console.log("Profile updated with name:", fullName);
+        });
 
         const userData = {
           email: user.email,
           uid: user.uid,
+          displayName: fullName,
         }
         dispatch(login(userData))
 
@@ -72,7 +85,6 @@ const Signup = () => {
   const googleLogin = () => {
     signInWithPopup(auth, provider)
       .then((result: any) => {
-        console.log(result)
         message.success("Google Login Successfully!")
 
         const userData = {
@@ -92,25 +104,51 @@ const Signup = () => {
 
   return (
     <form onSubmit={handleSignup} className="login-form">
-      <h2>Signup</h2>
-      <AntdInput placeholder="Enter your email" type="email"
-      prefix={<MailOutlined style={{ color: '#1677ff' }} />}
+      <h2>Create Account</h2>
+
+      <AntdInput
+        placeholder="Full Name"
+        type="text"
+        prefix={<UserOutlined style={{ color: 'rgba(255,255,255,0.4)' }} />}
+        onChange={(e: any) => setFullName(e.target.value)}
+      />
+
+      <AntdInput
+        placeholder="Email"
+        type="email"
+        prefix={<MailOutlined style={{ color: 'rgba(255,255,255,0.4)' }} />}
         onChange={(e: any) => setEmail(e.target.value)}
       />
-      <PasswordInput placeholder="Enter your password"
-      prefix={<LockOutlined style={{ color: '#1677ff' }} />}
+
+      <PasswordInput
+        placeholder="Password"
+        prefix={<LockOutlined style={{ color: 'rgba(255,255,255,0.4)' }} />}
         onChange={(e: any) => setPassword(e.target.value)}
       />
-      <PasswordInput placeholder="Confirm your password"
-      prefix={<LockOutlined style={{ color: '#1677ff' }} />}
+
+      <PasswordInput
+        placeholder="Confirm Password"
+        prefix={<LockOutlined style={{ color: 'rgba(255,255,255,0.4)' }} />}
         onChange={(e: any) => setConfirmPass(e.target.value)}
       />
+
       <p>
         Already have an account?
         <Link to="/login" className="link-signup"> Login</Link>
       </p>
-      <AntdButton text="Signup Now" onClick={handleSignup} />
-      <AntdButton text="Continue With Google" icon={<GoogleIcon />} onClick={googleLogin} type="default" />
+
+      <AntdButton text="Signup Now" onClick={handleSignup} type="primary" />
+
+      <div className="divider">
+        <span>or continue with</span>
+      </div>
+
+      <AntdButton
+        text="Continue With Google"
+        icon={<GoogleIcon />}
+        onClick={googleLogin}
+        type="default"
+      />
     </form>
   )
 }
